@@ -1,0 +1,19 @@
+<div class="kalata">
+    <div class="card">
+        <h1 style="grid-column: span 2;">Products</h1>
+        <h1>Quantity</h1>
+        <h1>Price</h1>
+        <h1>Total Price</h1>
+        <h1>Remove</h1>
+    </div>
+    @for (item of cartItems(); track $index) {
+    <div class="card">
+        <img [src]="item.product.image" alt="">
+        <h3> {{item.product.name}} </h3>
+        <h3> <button (click)="increase(item)">+</button> {{item.quantity}} <button [disabled]="item.quantity == 1" (click)="decrease(item)">-</button> </h3>
+        <h3> {{item.price}} $</h3>
+        <h3> {{item.quantity * item.price}} $</h3>
+        <button (click)="removeItem(item.product.id)">✕</button>
+    </div>
+    }
+</div>

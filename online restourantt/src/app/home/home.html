@@ -1,0 +1,42 @@
+<h1 class="cat">Categories</h1>
+
+<app-categories></app-categories>
+
+<hr style="border: 1px solid red; width: 800px;margin: 0 auto;">
+
+
+<main>
+    <div class="filter">
+        <div class="area">
+            <label for="">Spiciness</label>
+            <input type="range" min="-1" max="4" [(ngModel)]="spiciness">
+        </div>
+        <div class="field">
+            <label for="">Nuts</label>
+            <input type="checkbox" [(ngModel)]="nuts">
+        </div>
+        <div class="field">
+            <label for="">Vegeterian</label>
+            <input type="checkbox" [(ngModel)]="vegeterian">
+        </div>
+        <button (click)="filter()">APPLY FILTER</button>
+        <button >RESET</button>
+    </div>
+    <section>
+        @for (item of allproducts(); track $index) {
+        <div class="card">
+            <img [src]="item.image" alt="">
+            <h3> {{item.name}} </h3>
+            <p>spiciness: {{item.spiciness}} </p>
+            <nav>
+                <p><span [style.backgroundColor]="item.nuts ? 'green' : 'red'"></span>Nuts</p>
+                <p><span [style.backgroundColor]="item.vegeterian ? 'green' : 'red'"></span>Vegeterian</p>
+            </nav>
+            <div class="price">
+                <h2>$ {{item.price}} </h2>
+                <button (click)="addToCart(item)"> {{ service.cookies.check('user') ? 'Add to Cart' : 'Login to Buy' }}</button>
+            </div>
+        </div>
+        }
+    </section>
+</main>

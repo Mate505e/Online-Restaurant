@@ -1,0 +1,7 @@
+<form [formGroup]="loginInfo" (ngSubmit)="login()">
+    <h1>Login</h1>
+    <h5>{{loginSMS()}}</h5>
+    <input type="text" placeholder="email" formControlName="email">
+    <input type="text" placeholder="password" formControlName="password">
+    <button [disabled]="loginInfo.invalid">LOGIN</button>
+</form>

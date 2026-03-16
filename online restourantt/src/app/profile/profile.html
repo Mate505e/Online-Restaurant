@@ -1,0 +1,55 @@
+<main>
+  @if (myInfo()) {
+    <div class="profile-avatar">
+      <img [src]="myInfo().avatar || 'https://ui-avatars.com/api/?name=' + myInfo().firstName + '+' + myInfo().lastName + '&background=2C1810&color=C9993A&size=148'" 
+           [alt]="myInfo().firstName"
+           (error)="$any($event.target).src='https://ui-avatars.com/api/?name=' + myInfo().firstName + '&background=2C1810&color=C9993A&size=148'">
+      <span class="age-badge" [class.adult]="myInfo().age >= 18" [class.minor]="myInfo().age < 18">
+        Age {{ myInfo().age }}
+      </span>
+    </div>
+
+    <div class="profile-info">
+      <div class="info-header">My Profile</div>
+
+      <div class="info-row">
+        <span class="label">Full Name</span>
+        <span class="value">{{ myInfo().firstName }} {{ myInfo().lastName }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Email</span>
+        <span class="value">{{ myInfo().email }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Phone</span>
+        <span class="value">{{ myInfo().phone || '—' }}</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Age</span>
+        <span class="value" [style.color]="myInfo().age >= 18 ? 'var(--sage)' : 'var(--rust)'">
+          {{ myInfo().age }}
+        </span>
+      </div>
+      @if (myInfo().address) {
+        <div class="info-row">
+          <span class="label">Address</span>
+          <span class="value">{{ myInfo().address }}</span>
+        </div>
+      }
+
+      <button class="signout-btn" (click)="signOut()">Sign Out</button>
+    </div>
+
+  } @else if (errorMsg()) {
+    <div class="state-msg error">
+      <p>{{ errorMsg() }}</p>
+      <button (click)="signOut()">Go to Login</button>
+    </div>
+
+  } @else {
+    <div class="state-msg loading">
+      <div class="spinner"></div>
+      <p>Loading your profile…</p>
+    </div>
+  }
+</main>
